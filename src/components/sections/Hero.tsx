@@ -106,23 +106,23 @@ export function Hero() {
             <div className="flex-1 p-6 grid grid-cols-3 gap-6">
               {/* Sidebar */}
               <div className="col-span-1 border-r border-border/50 flex flex-col gap-4 pr-6">
-                <div className="h-8 w-24 bg-muted rounded-md mb-4" />
-                <div className="flex items-center gap-3 text-muted-foreground p-2 rounded-lg bg-brand-500/10 text-brand-400">
-                  <BarChart3 size={18} /> <div className="h-3 w-16 bg-brand-500/40 rounded-sm" />
+                <div className="font-outfit font-bold text-foreground text-xl mb-4">OrbitHQ</div>
+                <div className="flex items-center gap-3 text-brand-400 p-2 rounded-lg bg-brand-500/10 font-medium text-sm">
+                  <BarChart3 size={18} /> Dashboard
                 </div>
-                <div className="flex items-center gap-3 text-muted-foreground p-2 rounded-lg hover:bg-muted/50">
-                  <Users size={18} /> <div className="h-3 w-20 bg-muted rounded-sm" />
+                <div className="flex items-center gap-3 text-muted-foreground p-2 rounded-lg hover:bg-muted/50 font-medium text-sm transition-colors">
+                  <Users size={18} /> Customers
                 </div>
-                <div className="flex items-center gap-3 text-muted-foreground p-2 rounded-lg hover:bg-muted/50">
-                  <FileText size={18} /> <div className="h-3 w-16 bg-muted rounded-sm" />
+                <div className="flex items-center gap-3 text-muted-foreground p-2 rounded-lg hover:bg-muted/50 font-medium text-sm transition-colors">
+                  <FileText size={18} /> Invoices
                 </div>
               </div>
               
               {/* Main Area */}
               <div className="col-span-2 flex flex-col gap-6">
                 <div className="flex justify-between items-center">
-                  <div className="h-6 w-32 bg-muted rounded-md" />
-                  <div className="h-8 w-24 bg-brand-500/20 rounded-full" />
+                  <div className="text-lg font-bold text-foreground">Revenue</div>
+                  <div className="px-3 py-1 bg-brand-500/20 text-brand-500 text-xs font-semibold rounded-full border border-brand-500/30">Last 7 Days</div>
                 </div>
                 
                 {/* Chart Mockup */}
@@ -140,13 +140,19 @@ export function Hero() {
 
                 {/* List Mockup */}
                 <div className="flex flex-col gap-3">
-                  {[1, 2, 3].map((i) => (
-                    <div key={i} className="h-12 w-full border border-border/50 rounded-lg flex items-center px-4 justify-between bg-muted/10">
+                  {[
+                    { name: "Acme Corp", amount: "+$12,500" },
+                    { name: "Stark Industries", amount: "+$4,200" },
+                    { name: "Wayne Ent", amount: "+$9,850" }
+                  ].map((item, i) => (
+                    <div key={i} className="h-12 w-full border border-border/50 rounded-lg flex items-center px-4 justify-between bg-muted/10 hover:bg-muted/30 transition-colors">
                       <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded-full bg-muted" />
-                        <div className="h-3 w-24 bg-muted rounded-sm" />
+                        <div className="h-8 w-8 rounded-full bg-brand-500/20 text-brand-500 flex items-center justify-center font-bold text-xs">
+                          {item.name[0]}
+                        </div>
+                        <div className="text-sm font-semibold text-foreground">{item.name}</div>
                       </div>
-                      <div className="h-3 w-12 bg-muted rounded-sm" />
+                      <div className="text-sm font-bold text-green-500">{item.amount}</div>
                     </div>
                   ))}
                 </div>

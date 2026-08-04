@@ -5,10 +5,12 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { LoginModal } from "./LoginModal";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,6 +27,7 @@ export function Header() {
   ];
 
   return (
+    <>
     <motion.header
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -61,12 +64,13 @@ export function Header() {
 
         {/* CTA */}
         <div className="hidden md:flex items-center gap-4">
-          <Link
-            href="#"
+          <button
+            id="header-login-btn"
+            onClick={() => setIsLoginOpen(true)}
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             Log in
-          </Link>
+          </button>
           <Link
             href="#contact"
             className="px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-semibold hover:bg-foreground/90 transition-all hover:scale-105 active:scale-95"
@@ -112,5 +116,8 @@ export function Header() {
         </motion.div>
       )}
     </motion.header>
+
+    <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
+    </>
   );
 }

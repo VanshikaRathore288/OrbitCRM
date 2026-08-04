@@ -17,25 +17,35 @@ const features = [
     visual: (
       <div className="w-full h-full flex flex-col gap-4 bg-card border border-border/50 rounded-xl p-6 shadow-xl">
         <div className="flex justify-between items-center pb-4 border-b border-border/50">
-          <div className="text-lg font-semibold">Pipeline Pipeline</div>
+          <div className="text-lg font-semibold">Sales Pipeline</div>
           <div className="px-3 py-1 bg-green-500/20 text-green-500 rounded-full text-xs font-medium">Active</div>
         </div>
         <div className="flex-1 flex gap-4">
-          {["New", "Contacted", "Qualified"].map((col, i) => (
-            <div key={col} className="flex-1 flex flex-col gap-3">
-              <div className="text-xs font-medium text-muted-foreground uppercase">{col}</div>
-              <div className="h-20 bg-muted/30 rounded-lg border border-border/50 p-3 flex flex-col justify-between">
-                <div className="w-1/2 h-3 bg-muted rounded-sm" />
-                <div className="w-full h-2 bg-muted/50 rounded-sm" />
-              </div>
-              {i < 2 && (
-                <div className="h-20 bg-muted/30 rounded-lg border border-border/50 p-3 flex flex-col justify-between">
-                  <div className="w-2/3 h-3 bg-muted rounded-sm" />
-                  <div className="w-full h-2 bg-muted/50 rounded-sm" />
-                </div>
-              )}
+          <div className="flex-1 flex flex-col gap-3">
+            <div className="text-xs font-medium text-muted-foreground uppercase">New (12)</div>
+            <div className="bg-muted/30 rounded-lg border border-border/50 p-3 flex flex-col gap-2 shadow-sm">
+              <div className="text-sm font-semibold text-foreground">Riya Sharma</div>
+              <div className="text-xs text-muted-foreground flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-blue-500"></div> TechFlow Inc.</div>
             </div>
-          ))}
+            <div className="bg-muted/30 rounded-lg border border-border/50 p-3 flex flex-col gap-2 shadow-sm">
+              <div className="text-sm font-semibold text-foreground">Amit Verma</div>
+              <div className="text-xs text-muted-foreground flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-blue-500"></div> Global Logistics</div>
+            </div>
+          </div>
+          <div className="flex-1 flex flex-col gap-3">
+            <div className="text-xs font-medium text-muted-foreground uppercase">Contacted (5)</div>
+            <div className="bg-muted/30 rounded-lg border border-border/50 p-3 flex flex-col gap-2 shadow-sm">
+              <div className="text-sm font-semibold text-foreground">Karan Mehta</div>
+              <div className="text-xs text-muted-foreground flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-yellow-500"></div> Zenith Corp</div>
+            </div>
+          </div>
+          <div className="flex-1 flex flex-col gap-3">
+            <div className="text-xs font-medium text-muted-foreground uppercase">Qualified (2)</div>
+            <div className="bg-muted/30 rounded-lg border border-border/50 p-3 flex flex-col gap-2 shadow-sm border-brand-500/30 bg-brand-500/5">
+              <div className="text-sm font-semibold text-foreground">Neha Gupta</div>
+              <div className="text-xs text-muted-foreground flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-green-500"></div> Nexus Retail</div>
+            </div>
+          </div>
         </div>
       </div>
     ),
@@ -55,18 +65,23 @@ const features = [
           <div className="px-3 py-1 bg-brand-500/20 text-brand-500 rounded-full text-xs font-medium">+ Add Member</div>
         </div>
         <div className="flex-1 flex flex-col gap-3">
-          {[1, 2, 3, 4].map((i) => (
+          {[
+            { name: "Vikram Singh", role: "Senior Developer", status: "bg-green-500" },
+            { name: "Priya Patel", role: "Product Manager", status: "bg-green-500" },
+            { name: "Rahul Deshmukh", role: "UX Designer", status: "bg-yellow-500" },
+            { name: "Anjali Rao", role: "Marketing Lead", status: "bg-gray-500" }
+          ].map((user, i) => (
             <div key={i} className="flex items-center justify-between p-3 rounded-lg border border-border/50 hover:bg-muted/10 transition-colors">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center overflow-hidden">
-                  <div className="w-full h-full bg-gradient-to-br from-muted to-muted-foreground/30" />
+                <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-foreground font-bold text-sm">
+                  {user.name.split(' ').map(n => n[0]).join('')}
                 </div>
                 <div>
-                  <div className="w-24 h-4 bg-muted rounded-sm mb-1" />
-                  <div className="w-16 h-3 bg-muted/50 rounded-sm" />
+                  <div className="text-sm font-semibold text-foreground">{user.name}</div>
+                  <div className="text-xs text-muted-foreground">{user.role}</div>
                 </div>
               </div>
-              <div className="w-16 h-6 bg-muted/30 rounded-md" />
+              <div className={`w-3 h-3 rounded-full ${user.status}`} title="Status" />
             </div>
           ))}
         </div>
@@ -92,24 +107,24 @@ const features = [
             <span>Description</span>
             <span>Amount</span>
           </div>
-          <div className="flex justify-between items-center">
-            <div className="w-32 h-4 bg-muted rounded-sm" />
-            <div className="w-16 h-4 bg-muted rounded-sm" />
+          <div className="flex justify-between items-center text-sm">
+            <div className="font-medium text-foreground">OrbitCRM Enterprise License (Q3)</div>
+            <div className="text-muted-foreground">$3,000.00</div>
           </div>
-          <div className="flex justify-between items-center">
-            <div className="w-48 h-4 bg-muted rounded-sm" />
-            <div className="w-16 h-4 bg-muted rounded-sm" />
+          <div className="flex justify-between items-center text-sm">
+            <div className="font-medium text-foreground">Custom Onboarding & Setup</div>
+            <div className="text-muted-foreground">$1,000.00</div>
           </div>
-          <div className="flex justify-between items-center">
-            <div className="w-24 h-4 bg-muted rounded-sm" />
-            <div className="w-16 h-4 bg-muted rounded-sm" />
+          <div className="flex justify-between items-center text-sm">
+            <div className="font-medium text-foreground">Premium 24/7 Support Add-on</div>
+            <div className="text-muted-foreground">$500.00</div>
           </div>
           <div className="mt-auto pt-4 border-t border-border/50 flex justify-between items-center font-bold">
-            <span>Total Due</span>
-            <span className="text-brand-500">$4,500.00</span>
+            <span className="text-foreground">Total Due</span>
+            <span className="text-brand-500 text-xl">$4,500.00</span>
           </div>
-          <button className="w-full py-3 bg-foreground text-background rounded-lg font-semibold mt-2">
-            Send Invoice
+          <button className="w-full py-3 bg-foreground text-background rounded-lg font-semibold mt-2 hover:bg-foreground/90 transition-colors">
+            Send Invoice via Email
           </button>
         </div>
       </div>
