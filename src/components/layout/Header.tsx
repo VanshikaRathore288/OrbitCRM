@@ -24,6 +24,7 @@ export function Header() {
     { name: "Features", href: "#features" },
     { name: "Integrations", href: "#integrations" },
     { name: "Why Us", href: "#why-us" },
+    { name: "Pricing", href: "#pricing" },
   ];
 
   return (

@@ -23,7 +23,9 @@ export function Footer() {
           <ul className="flex flex-col gap-3">
             <li><Link href="#features" className="text-muted-foreground hover:text-foreground transition-colors">Features</Link></li>
             <li><Link href="#integrations" className="text-muted-foreground hover:text-foreground transition-colors">Integrations</Link></li>
+            <li><Link href="#pricing" className="text-muted-foreground hover:text-foreground transition-colors">Pricing</Link></li>
             <li><Link href="#why-us" className="text-muted-foreground hover:text-foreground transition-colors">Why Choose Us</Link></li>
+            <li><Link href="#testimonials" className="text-muted-foreground hover:text-foreground transition-colors">Testimonials</Link></li>
           </ul>
         </div>
 
