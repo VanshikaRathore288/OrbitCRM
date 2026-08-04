@@ -1,7 +1,12 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Zap, Lock, Headphones, Globe } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const benefits = [
   {
@@ -46,6 +51,46 @@ const itemVariants = {
 };
 
 export function WhyUs() {
+  const statsRef = useRef<HTMLDivElement>(null);
+  const countRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  // GSAP counter animation for stats
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const stats = [
+        { end: 99.9, suffix: "%", decimals: 1 },
+        { end: 10, suffix: "k+", decimals: 0 },
+        { end: 2, suffix: "B+", prefix: "$", decimals: 0 },
+        { end: 24, suffix: "/7", decimals: 0 },
+      ];
+
+      countRefs.current.forEach((el, i) => {
+        if (!el) return;
+        const stat = stats[i];
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: stat.end,
+          duration: 2,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: statsRef.current,
+            start: "top 80%",
+            once: true,
+          },
+          onUpdate() {
+            const formatted =
+              stat.decimals > 0
+                ? obj.val.toFixed(stat.decimals)
+                : Math.floor(obj.val).toString();
+            el.textContent = `${stat.prefix ?? ""}${formatted}${stat.suffix}`;
+          },
+        });
+      });
+    }, statsRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section id="why-us" className="py-24 md:py-32 bg-background relative overflow-hidden">
       {/* Background decoration */}
@@ -89,31 +134,31 @@ export function WhyUs() {
           })}
         </motion.div>
         
-        {/* Stats Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+        {/* Stats Section — GSAP counter animation */}
+        <div
+          ref={statsRef}
           className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 pt-12 border-t border-border/50"
         >
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold font-outfit text-brand-500 mb-2">99.9%</div>
-            <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Uptime SLA</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold font-outfit text-foreground mb-2">10k+</div>
-            <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Active Users</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold font-outfit text-foreground mb-2">$2B+</div>
-            <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Invoices Processed</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl md:text-5xl font-bold font-outfit text-foreground mb-2">24/7</div>
-            <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">Support</div>
-          </div>
-        </motion.div>
+          {[
+            { label: "Uptime SLA", color: "text-brand-500" },
+            { label: "Active Users", color: "text-foreground" },
+            { label: "Invoices Processed", color: "text-foreground" },
+            { label: "Support", color: "text-foreground" },
+          ].map((stat, i) => (
+            <div key={i} className="text-center">
+              <div className={`text-4xl md:text-5xl font-bold font-outfit ${stat.color} mb-2`}>
+                <span
+                  ref={(el) => { countRefs.current[i] = el; }}
+                >
+                  {["99.9%", "10k+", "$2B+", "24/7"][i]}
+                </span>
+              </div>
+              <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
